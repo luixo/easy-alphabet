@@ -1,10 +1,10 @@
 import { GB, GE, RU } from "country-flag-icons/react/3x2";
 import React from "react";
-import { useTranslation } from "react-i18next";
 import { entries, values } from "remeda";
 import { twMerge } from "tailwind-merge";
 
 import { useLanguage } from "~/hooks/use-language";
+import { domain, i18n } from "~/utils/i18n";
 import type { Language } from "~/utils/i18n";
 
 const MAPPING = {
@@ -41,10 +41,11 @@ export const LanguageSelector: React.FC<React.ComponentProps<"div">> = ({
 	...props
 }) => {
 	const [language, setLanguage] = useLanguage();
-	const { i18n } = useTranslation();
 	React.useEffect(() => {
-		void i18n.changeLanguage(language);
-	}, [i18n, language]);
+		if (domain.isLanguage(language)) {
+			void i18n.changeLanguage(language);
+		}
+	}, [language]);
 	return (
 		<div
 			className={twMerge("flex flex-col gap-2 bg-white p-1", className)}
